@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinguaLab — 基于 Transformer 的中英文神经机器翻译工作台。">
+  <meta name="theme-color" content="#111b2e">
+  <title>LinguaLab · 中英文机器翻译工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b67e8'/%3E%3Cpath d='M18 18v28h25M25 25h21M32 25v14c0 5 4 7 9 7' stroke='white' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-config" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3M3 21h18"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9m-4-16 8 4.5"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h10M9 3v2m-3 0c1 5 4 8 8 10m2-10c-1 5-4 8-8 10m6-1 3 6m-5-4h7m-2-3 4 7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V3h1Z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.8-1L20 12M4 12l2.1 5a7 7 0 0 0 11.8-1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2Z"/><path d="M14 2v5h5M9 13h6m-6 4h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v7H4V6h7"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1 .8-1.7 1.1-1.7 2.7m0 3v.1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 3h6l1 4H8l1-4Zm-3 4 1 14h10l1-14M10 11v6m4-6v6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="LinguaLab">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span class="brand-text"><strong>LinguaLab</strong><small>NEURAL TRANSLATION</small></span>
+        </a>
+
+        <nav class="top-nav" aria-label="核心功能">
+          <button class="nav-item active" type="button" data-page="inference"><svg><use href="#i-translate"/></svg><span>翻译</span></button>
+          <button class="nav-item" type="button" data-page="dataset"><svg><use href="#i-data"/></svg><span>数据管理</span></button>
+          <button class="nav-item" type="button" data-page="config"><svg><use href="#i-config"/></svg><span>模型配置</span></button>
+          <button class="nav-item" type="button" data-page="training"><svg><use href="#i-train"/></svg><span>训练管理</span><i class="nav-running-dot" id="navRunningDot" hidden></i></button>
+          <button class="nav-item" type="button" data-page="models"><svg><use href="#i-model"/></svg><span>模型管理</span></button>
+        </nav>
+
+        <div class="header-right">
+          <span class="device-chip"><b id="sidebarDevice">本地运行</b><small id="sidebarGpu">Transformer · v1.0</small></span>
+          <span class="runtime-badge" id="serverStatus"><i></i>连接中…</span>
+          <span class="today" id="todayLabel"></span>
+          <button class="help-button" id="topHelpButton" type="button"><svg><use href="#i-help"/></svg><span>指南</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <div class="content-wrap">
+        <span class="sr-only" id="breadcrumbCurrent">推理预测</span>
+        <div class="backend-error" id="backendError" hidden><svg><use href="#i-info"/></svg><div><strong>后端未连接</strong><span>所有功能依赖 Flask + PyTorch。请在项目目录运行 <code>python app.py</code> 启动后端，然后访问 <code>http://localhost:5000</code>。</span></div></div>
+
+        <section class="page active" id="page-dataset" data-title="数据管理">
+          <div class="page-heading"><div><span class="eyebrow">DATASET WORKSPACE</span><h1>数据管理</h1><p>加载真实中英平行语料，检查质量并完成可复现的数据划分。</p></div><div class="heading-actions"><a class="button button-secondary" href="https://www.manythings.org/anki/" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg>语料来源</a><button class="button button-primary" id="loadDatasetTopButton" type="button"><svg><use href="#i-refresh"/></svg>重新加载</button></div></div>
+
+          <div class="card dataset-loader">
+            <div class="dataset-file-icon"><svg><use href="#i-folder"/></svg><span>TSV</span></div>
+            <div class="dataset-path"><label for="datasetPath">平行语料文件</label><div><input id="datasetPath" type="text" value="data/cmn.txt" autocomplete="off" spellcheck="false"><span id="datasetFileSize">等待读取</span></div><p>每行包含英文、中文与署名信息，使用 Tab 分隔。</p></div>
+            <div class="dataset-load-state" id="datasetLoadState"><span class="skeleton-dot"></span><div><strong>正在准备语料</strong><small>READING CORPUS</small></div><button class="button button-primary" id="loadDatasetButton" type="button">加载数据集<svg><use href="#i-arrow"/></svg></button></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>有效句对</span><i class="stat-icon violet"><svg><use href="#i-data"/></svg></i></div><strong id="statTotal">—</strong><div class="stat-foot"><span class="trend neutral" id="statPairState">读取中</span><small>EN ↔ ZH</small></div></article>
+            <article class="stat-card"><div class="stat-top"><span>训练集</span><i class="stat-icon blue"><svg><use href="#i-layers"/></svg></i></div><strong id="statTrain">—</strong><div class="stat-foot"><span class="trend">98%</span><small>用于参数更新</small></div></article>
+            <article class="stat-card"><div class="stat-top"><span>验证集</span><i class="stat-icon amber"><svg><use href="#i-check"/></svg></i></div><strong id="statValidation">—</strong><div class="stat-foot"><span class="trend amber">1%</span><small>选择最佳模型</small></div></article>
+            <article class="stat-card"><div class="stat-top"><span>测试集</span><i class="stat-icon green"><svg><use href="#i-file"/></svg></i></div><strong id="statTest">—</strong><div class="stat-foot"><span class="trend green">1%</span><small>仅用于最终评估</small></div></article>
+          </div>
+
+          <div class="dataset-overview-grid">
+            <article class="card distribution-card"><div class="card-header"><div><h2>数据集划分</h2><p>固定随机种子 42，保证实验可复现</p></div><span class="subtle-badge">98 : 1 : 1</span></div><div class="distribution-body"><div class="donut" id="splitDonut"><div><strong id="donutTotal">—</strong><span>句对总数</span></div></div><div class="distribution-legend"><div><span><i class="legend-train"></i>训练集</span><strong id="legendTrain">—</strong><small>98%</small></div><div><span><i class="legend-val"></i>验证集</span><strong id="legendValidation">—</strong><small>1%</small></div><div><span><i class="legend-test"></i>测试集</span><strong id="legendTest">—</strong><small>1%</small></div></div></div></article>
+            <article class="card corpus-card"><div class="card-header"><div><h2>语料档案</h2><p>来源清晰，许可信息随数据保留</p></div><span class="license-badge">CC-BY 2.0</span></div><dl class="corpus-list"><div><dt>语料来源</dt><dd>ManyThings / Tatoeba</dd></div><div><dt>语言方向</dt><dd>English ⇄ 中文</dd></div><div><dt>英文分词</dt><dd>Regex tokenizer</dd></div><div><dt>中文分词</dt><dd>Character level</dd></div><div><dt>许可说明</dt><dd><a href="data/_about.txt" target="_blank" rel="noopener">查看 data/_about.txt <svg><use href="#i-external"/></svg></a></dd></div></dl></article>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-toolbar"><div><h2>句对浏览器</h2><p id="datasetMeta">从真实语料中读取，不使用内置示例句对</p></div><label class="search-box"><svg><use href="#i-search"/></svg><input id="datasetSearch" type="search" placeholder="搜索英文或中文…"><kbd>⌘ K</kbd></label></div>
+            <div class="table-subtoolbar"><div class="filter-tabs" id="datasetTabs"><button class="active" type="button" data-split="all">全部句对 <span id="tabAllCount">0</span></button><button type="button" data-split="train">训练集</button><button type="button" data-split="validation">验证集</button><button type="button" data-split="test">测试集</button></div><span id="tableResultCount">0 条记录</span></div>
+            <div class="table-scroll"><table><thead><tr><th class="index-column">#</th><th>ENGLISH SOURCE</th><th>中文目标</th><th>数据划分</th><th>来源</th></tr></thead><tbody id="datasetTableBody"><tr><td colspan="5" class="empty-cell"><span class="loading-spinner"></span>正在读取真实语料…</td></tr></tbody></table></div>
+            <div class="table-pagination"><span id="paginationSummary">第 0–0 条，共 0 条</span><div><button class="page-button" id="previousPageButton" type="button" aria-label="上一页">←</button><span id="pageNumbers"></span><button class="page-button" id="nextPageButton" type="button" aria-label="下一页">→</button></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-config" data-title="模型配置">
+          <div class="page-heading"><div><span class="eyebrow">MODEL ARCHITECTURE</span><h1>模型配置</h1><p>构建轻量 Transformer 编码器—解码器，并定义训练超参数。</p></div><div class="heading-actions"><button class="button button-secondary" id="resetConfigButton" type="button">恢复默认</button><button class="button button-primary" data-action="save-config" type="button"><svg><use href="#i-save"/></svg>保存配置</button></div></div>
+
+          <div class="preset-grid" id="presetGrid">
+            <button class="preset-card active" type="button" data-preset="baseline"><span class="preset-radio"></span><div><strong>轻量基线</strong><p>课程实验推荐，兼顾效果与训练成本</p></div><small>4L · 256D</small></button>
+            <button class="preset-card" type="button" data-preset="tiny"><span class="preset-radio"></span><div><strong>快速验证</strong><p>更小参数量，适合流程与设备检查</p></div><small>2L · 128D</small></button>
+            <button class="preset-card" type="button" data-preset="quality"><span class="preset-radio"></span><div><strong>效果优先</strong><p>加深网络，建议搭配 8GB+ GPU</p></div><small>6L · 512D</small></button>
+          </div>
+
+          <form id="configForm">
+            <div class="config-layout">
+              <div class="config-main">
+                <div class="card"><div class="card-header"><div class="card-title-icon"><svg><use href="#i-model"/></svg></div><div><h2>Transformer 架构</h2><p>ENCODER–DECODER</p></div><span class="card-index">01</span></div><div class="card-body">
+                  <div class="form-section-title">翻译任务</div><div class="form-grid two-columns"><label class="form-field"><span>翻译方向</span><select id="cfgDirection"><option value="en-zh">英语 → 中文</option><option value="zh-en">中文 → 英语</option></select></label><label class="form-field"><span>最大序列长度</span><div class="input-suffix"><input id="cfgMaxLen" type="number" value="100" min="16" max="256"><b>tokens</b></div></label></div>
+                  <div class="form-divider"></div><div class="form-section-title">网络结构</div><div class="form-grid three-columns"><label class="form-field"><span>模型维度 d_model</span><select id="cfgDModel"><option value="128">128</option><option value="256" selected>256</option><option value="512">512</option></select></label><label class="form-field"><span>注意力头数</span><select id="cfgNhead"><option value="4">4 heads</option><option value="8" selected>8 heads</option></select></label><label class="form-field"><span>前馈层维度</span><select id="cfgDimFeedforward"><option value="512">512</option><option value="1024" selected>1024</option><option value="2048">2048</option></select></label><label class="form-field"><span>编码器层数</span><input id="cfgEncoderLayers" type="number" value="4" min="1" max="6"></label><label class="form-field"><span>解码器层数</span><input id="cfgDecoderLayers" type="number" value="4" min="1" max="6"></label><label class="form-field"><span>Dropout</span><input id="cfgDropout" type="number" value="0.1" min="0" max="0.5" step="0.05"></label></div>
+                </div></div>
+                <div class="card"><div class="card-header"><div class="card-title-icon green"><svg><use href="#i-config"/></svg></div><div><h2>优化与训练</h2><p>OPTIMIZATION STRATEGY</p></div><span class="card-index">02</span></div><div class="card-body"><div class="form-grid three-columns"><label class="form-field"><span>批大小</span><input id="cfgBatchSize" type="number" value="32" min="1" max="256"></label><label class="form-field"><span>训练轮数</span><input id="cfgEpochs" type="number" value="10" min="1" max="100"></label><label class="form-field"><span>最低词频</span><input id="cfgMinFreq" type="number" value="2" min="1" max="20"></label><label class="form-field"><span>Warmup 步数</span><input id="cfgWarmup" type="number" value="4000" min="1" max="20000"></label><label class="form-field"><span>随机种子</span><input id="cfgSeed" type="number" value="42" min="0" max="999999"></label><label class="form-field"><span>优化器</span><select id="cfgOptimizer"><option value="adam">Adam · Noam</option></select></label></div><div class="optimization-note"><svg><use href="#i-info"/></svg><span>训练采用 Teacher Forcing、标签平滑 0.1 与 Noam 学习率调度；每轮保留最佳验证检查点。</span></div></div></div>
+              </div>
+
+              <aside class="config-aside"><div class="card architecture-summary"><div class="card-header"><div><h2>架构概览</h2><p>LIVE SUMMARY</p></div><span class="live-dot">LIVE</span></div><div class="architecture-visual"><div class="token-node"><span>源语言</span><small>TOKENIZE</small></div><i></i><div class="stack-node"><span>Encoder</span><strong>× <b id="pipelineEncoder">4</b></strong><small>SELF-ATTENTION</small></div><i></i><div class="stack-node decoder"><span>Decoder</span><strong>× <b id="pipelineDecoder">4</b></strong><small>CROSS-ATTENTION</small></div><i></i><div class="token-node output"><span>目标语言</span><small>SOFTMAX</small></div></div><dl class="summary-list"><div><dt>注意力头</dt><dd id="summaryHeads">8 heads</dd></div><div><dt>隐藏层维度</dt><dd id="summaryDimension">256</dd></div><div><dt>总网络层数</dt><dd id="summaryLayers">8 layers</dd></div><div><dt>实验方向</dt><dd id="summaryDirection">EN → ZH</dd></div></dl><div class="gpu-notice"><svg><use href="#i-cpu"/></svg><div><strong id="summaryDevice">建议使用 CUDA GPU</strong><p>完整训练建议 8GB+ 显存；小型流程验证可使用 CPU。</p></div></div><button class="button button-primary full-width" data-action="save-config" type="button">保存并前往训练<svg><use href="#i-arrow"/></svg></button></div></aside>
+            </div>
+          </form>
+
+          <div class="principles-grid"><article><span>01</span><div><h3>自注意力机制</h3><p>让序列中的每个位置融合上下文信息。</p><code>softmax(QKᵀ / √dₖ)V</code></div></article><article><span>02</span><div><h3>位置编码</h3><p>通过正弦与余弦函数注入词序信息。</p><code>PE(pos, 2i) = sin(...)</code></div></article><article><span>03</span><div><h3>多头注意力</h3><p>在不同表示子空间并行学习依赖关系。</p><code>Concat(head₁…headₕ)Wᴼ</code></div></article></div>
+        </section>
+
+        <section class="page" id="page-training" data-title="训练管理">
+          <div class="page-heading"><div><span class="eyebrow">TRAINING MONITOR</span><h1>训练管理</h1><p>跟踪每一轮训练与验证表现，保留可恢复的检查点。</p></div><div class="heading-actions"><span class="mode-pill" id="trainingModePill"><i></i>等待任务</span></div></div>
+          <div class="card hyperparam-card">
+            <div class="card-header"><div><h2>训练超参数</h2><p>HYPERPARAMETER TUNING</p></div><button class="button button-secondary button-small" id="saveHyperParamsButton" type="button">保存超参数</button></div>
+            <div class="card-body">
+              <div class="form-grid three-columns">
+                <label class="form-field"><span>翻译方向</span><select id="hpDirection"><option value="en-zh">英语 → 中文</option><option value="zh-en">中文 → 英语</option></select></label>
+                <label class="form-field"><span>训练轮数</span><input id="hpEpochs" type="number" min="1" max="100"></label>
+                <label class="form-field"><span>批大小</span><input id="hpBatchSize" type="number" min="1" max="256"></label>
+                <label class="form-field"><span>模型维度 d_model</span><input id="hpDModel" type="number" min="32" max="1024" step="16"></label>
+                <label class="form-field"><span>注意力头数</span><input id="hpNhead" type="number" min="1" max="16"></label>
+                <label class="form-field"><span>编码器层数</span><input id="hpEncoderLayers" type="number" min="1" max="12"></label>
+                <label class="form-field"><span>解码器层数</span><input id="hpDecoderLayers" type="number" min="1" max="12"></label>
+                <label class="form-field"><span>前馈维度</span><input id="hpDimFeedforward" type="number" min="64" max="4096" step="64"></label>
+                <label class="form-field"><span>Dropout</span><input id="hpDropout" type="number" min="0" max="0.5" step="0.05"></label>
+                <label class="form-field"><span>最大序列长度</span><input id="hpMaxLen" type="number" min="16" max="256"></label>
+                <label class="form-field"><span>最低词频</span><input id="hpMinFreq" type="number" min="1" max="20"></label>
+                <label class="form-field"><span>Warmup 步数</span><input id="hpWarmup" type="number" min="1" max="20000"></label>
+              </div>
+              <div class="optimization-note"><svg><use href="#i-info"/></svg><span>修改仅影响下一次训练；模型维度必须能被注意力头数整除。</span></div>
+            </div>
+          </div>
+
+          <div class="card training-control-card"><div class="run-identity"><span class="run-icon"><svg><use href="#i-train"/></svg></span><div><span>当前实验</span><h2 id="trainingRunName">Transformer · EN-ZH · Baseline</h2><p id="trainingTaskMeta">语料与配置就绪后即可开始</p></div></div><div class="training-actions"><button class="button button-primary" id="startTrainingButton" type="button"><svg><use href="#i-play"/></svg>开始训练</button><button class="button button-danger" id="stopTrainingButton" type="button" disabled><svg><use href="#i-stop"/></svg>停止</button></div><div class="training-progress-row"><div class="progress-track"><i id="trainingProgress"></i></div><strong id="trainingProgressText">0%</strong></div><div class="progress-meta"><span id="trainingEpochText">尚未开始</span><span id="trainingDevice">本地界面预览</span></div></div>
+
+          <div class="metrics-grid"><article><div><span>当前轮次</span><svg><use href="#i-refresh"/></svg></div><strong id="metricEpoch">—</strong><small>EPOCH / TOTAL</small></article><article><div><span>训练损失</span><svg><use href="#i-train"/></svg></div><strong id="metricTrainLoss">—</strong><small>CROSS ENTROPY</small></article><article><div><span>验证损失</span><svg><use href="#i-check"/></svg></div><strong id="metricValidationLoss">—</strong><small>HELD-OUT VALIDATION</small></article><article><div><span>最佳验证损失</span><svg><use href="#i-spark"/></svg></div><strong id="metricBestLoss">—</strong><small>BEST CHECKPOINT</small></article></div>
+
+          <div class="training-grid"><div class="card chart-card"><div class="card-header"><div><h2>损失曲线</h2><p id="lossChartCaption">训练开始后逐轮更新</p></div><div class="chart-legend"><span><i class="train-color"></i>训练损失</span><span><i class="val-color"></i>验证损失</span></div></div><div class="chart-wrap"><svg id="lossChart" viewBox="0 0 720 280" role="img" aria-label="训练损失曲线"></svg></div></div><div class="card run-details-card"><div class="card-header"><div><h2>实验参数</h2><p>RUN CONFIGURATION</p></div></div><dl id="runConfigList"><div><dt>架构</dt><dd>4L / 256D / 8H</dd></div><div><dt>批大小</dt><dd>32</dd></div><div><dt>训练轮数</dt><dd>10</dd></div><div><dt>优化器</dt><dd>Adam · Noam</dd></div><div><dt>随机种子</dt><dd>42</dd></div></dl><div class="checkpoint-note"><svg><use href="#i-save"/></svg><span>真实训练将保存<br><b>latest.pt · best.pt · final.pt</b></span></div></div></div>
+
+          <div class="card chart-card accuracy-card"><div class="card-header"><div><h2>准确率曲线</h2><p id="accuracyChartCaption">逐轮 token 级训练/验证准确率</p></div><div class="chart-legend"><span><i class="train-color"></i>训练准确率</span><span><i class="val-color"></i>验证准确率</span></div></div><div class="chart-wrap"><svg id="accuracyChart" viewBox="0 0 720 280" role="img" aria-label="准确率曲线"></svg></div></div>
+
+          <div class="card log-card"><div class="card-header"><div><h2>运行日志</h2><p>LIVE TRAINING LOGS</p></div><button class="text-button" id="clearLogsButton" type="button"><svg><use href="#i-trash"/></svg>清空日志</button></div><pre id="trainingLogs"><span class="log-muted">等待训练任务……</span></pre></div>
+          <div class="card table-card compact-table"><div class="card-header"><div><h2>轮次记录</h2><p>每轮训练与验证损失</p></div></div><div class="table-scroll"><table><thead><tr><th>轮次</th><th>训练损失</th><th>验证损失</th><th>学习率</th><th>状态</th></tr></thead><tbody id="historyTableBody"><tr><td colspan="5" class="empty-cell">暂无训练记录</td></tr></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-models" data-title="模型管理">
+          <div class="page-heading"><div><span class="eyebrow">MODEL REGISTRY</span><h1>模型管理</h1><p>集中管理训练检查点，加载模型并在保留测试集上评估。</p></div><div class="heading-actions"><button class="button button-secondary" id="refreshModelsButton" type="button"><svg><use href="#i-refresh"/></svg>刷新模型</button><button class="button button-primary" type="button" data-go="training"><svg><use href="#i-play"/></svg>新建训练</button></div></div>
+          <div class="registry-strip"><div><span class="registry-icon"><svg><use href="#i-model"/></svg></span><div><strong id="registryCount">0</strong><small>可用检查点</small></div></div><i></i><div><span class="registry-icon green"><svg><use href="#i-check"/></svg></span><div><strong id="activeRegistryModel">未加载</strong><small>当前推理模型</small></div></div><div class="registry-tip"><svg><use href="#i-info"/></svg><span>真实模式仅扫描 checkpoints 目录中的训练产物，不展示预设模型。</span></div></div>
+          <div class="card table-card"><div class="table-toolbar"><div><h2>模型检查点</h2><p>按最近创建时间排序</p></div><label class="search-box"><svg><use href="#i-search"/></svg><input id="modelSearch" type="search" placeholder="搜索模型文件…"></label></div><div class="table-scroll"><table><thead><tr><th>模型文件</th><th>方向</th><th>轮次</th><th>验证损失</th><th>大小</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="modelTableBody"><tr><td colspan="7" class="empty-cell"><div class="table-empty"><span><svg><use href="#i-model"/></svg></span><strong>还没有模型检查点</strong><p>完成一次训练后，latest.pt 与 best.pt 会显示在这里。</p><button class="button button-secondary button-small" type="button" data-go="training">前往训练管理</button></div></td></tr></tbody></table></div></div>
+
+          <div class="card evaluation-card"><div class="card-header"><div class="card-title-icon violet"><svg><use href="#i-spark"/></svg></div><div><h2>测试集 BLEU 评估</h2><p id="evaluationModelName">请先加载一个模型</p></div><div class="evaluation-controls"><label>评估句数<input id="evaluationLimit" type="number" value="100" min="1" max="500"></label><button class="button button-primary button-small" id="evaluateButton" type="button" disabled>开始评估</button></div></div><div class="card-body"><div class="evaluation-empty" id="evaluationEmpty"><span><svg><use href="#i-spark"/></svg></span><strong>让结果说话</strong><p>对未参与训练的测试集逐句推理，再使用 SacreBLEU 计算，不使用预设分数。</p></div><div id="evaluationResults" hidden><div class="evaluation-score-row"><div class="bleu-score"><span>BLEU SCORE</span><strong id="realBleuScore">—</strong><small>SacreBLEU · 0—100</small></div><dl class="evaluation-details"><div><dt>Brevity Penalty</dt><dd id="realBp">—</dd></div><div><dt>译文 / 参考长度</dt><dd id="realLengths">—</dd></div><div><dt>N-gram 精度</dt><dd id="realPrecisions">—</dd></div></dl></div><div class="table-scroll"><table><thead><tr><th>源文本</th><th>模型预测</th><th>真实参考</th></tr></thead><tbody id="evaluationSamplesBody"></tbody></table></div></div></div></div>
+        </section>
+
+        <section class="page" id="page-inference" data-title="推理预测">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">NEURAL TRANSLATION · 核心功能</span>
+              <h1>智能翻译</h1>
+              <p>基于真实 Transformer 编码器—解码器的神经机器翻译，支持中英互译。</p>
+            </div>
+            <div class="heading-actions">
+              <span class="model-pill" id="modelPill"><i></i><span id="modelPillText">未加载模型</span></span>
+              <button class="button button-secondary" type="button" data-go="models"><svg><use href="#i-model"/></svg>管理模型</button>
+            </div>
+          </div>
+
+          <div class="translator-hero">
+            <div class="lang-switcher">
+              <button class="lang-pill" id="langEnZh" type="button" data-dir="en-zh"><b>EN</b><span>英语</span><em>→</em><b>中文</b></button>
+              <button class="lang-pill" id="langZhEn" type="button" data-dir="zh-en"><b>中文</b><em>→</em><b>EN</b><span>英语</span></button>
+              <button class="swap-btn" id="swapLangBtn" type="button" title="交换语言方向"><svg><use href="#i-translate"/></svg></button>
+              <div class="lang-spacer"></div>
+              <span class="decode-tag"><i></i>BEAM SEARCH</span>
+            </div>
+
+            <div class="trans-panels">
+              <div class="trans-panel source">
+                <div class="trans-panel-head">
+                  <span class="trans-lang" id="srcLangLabel">英语</span>
+                  <span class="trans-count" id="srcCount">0 / 500</span>
+                </div>
+                <textarea id="inferenceInput" maxlength="500" placeholder="请输入英文文本…" autocomplete="off" spellcheck="false"></textarea>
+                <div class="trans-panel-foot">
+                  <button class="ghost-btn" id="clearInputBtn" type="button">清空</button>
+                  <span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 翻译</span>
+                </div>
+              </div>
+              <div class="trans-panel target">
+                <div class="trans-panel-head">
+                  <span class="trans-lang" id="tgtLangLabel">中文</span>
+                  <span class="trans-state" id="outputState">等待输入</span>
+                </div>
+                <div class="trans-output" id="inferenceOutput"><span class="trans-placeholder">译文将显示在这里</span></div>
+                <div class="oov-notice" id="oovNotice" hidden><svg><use href="#i-info"/></svg><span>输入包含未登录词：<strong id="oovTokens"></strong>，模型未在训练中学过，结果可能不准确。</span></div>
+                <div class="trans-panel-foot">
+                  <button class="ghost-btn" id="copyOutputBtn" type="button" disabled><svg><use href="#i-copy"/></svg>复制</button>
+                  <span class="tokens-hint" id="tokensHint">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trans-actions">
+              <button class="button button-primary translate-main-btn" id="translateButton" type="button" disabled><svg><use href="#i-spark"/></svg>立即翻译</button>
+            </div>
+          </div>
+
+          <div class="inference-alert" id="inferenceNotice" hidden><svg><use href="#i-info"/></svg><div><strong id="inferenceNoticeTitle">尚未加载模型</strong><p id="inferenceNoticeText">请先前往「模型管理」加载已训练的 Transformer 检查点，再进行真实神经机器翻译。</p></div><button class="button button-secondary button-small" type="button" data-go="models">前往模型管理</button></div>
+
+          <div class="trans-bottom">
+            <div class="card examples-card"><div class="card-header"><div><h2>试试这些句子</h2><p>点击填充到输入框，译文由当前模型真实生成</p></div></div><div class="example-chips" id="realExampleList"><span class="example-placeholder">语料加载后显示示例</span></div></div>
+            <div class="card history-card"><div class="card-header"><div><h2>最近翻译</h2><p>仅保留在本次会话</p></div><button class="text-button" id="clearHistoryButton" type="button"><svg><use href="#i-trash"/></svg>清空</button></div><div class="trans-history" id="translationHistory"><div class="history-empty"><svg><use href="#i-clock"/></svg><span>暂无翻译记录</span></div></div></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="help-dialog" id="helpDialog"><div class="dialog-heading"><span class="brand-mark"><i></i><i></i><i></i></span><div><h2>LinguaLab 使用指南</h2><p>NLP-5 · 中英文神经机器翻译</p></div><button id="closeHelpButton" type="button" aria-label="关闭">×</button></div><div class="dialog-body"><div class="guide-step"><span>01</span><div><strong>准备数据</strong><p>加载项目附带的 Tatoeba 真实中英句对，确认 98 / 1 / 1 数据划分。</p></div></div><div class="guide-step"><span>02</span><div><strong>配置并训练</strong><p>选择模型预设，保存参数后启动训练。真实训练请运行 Flask + PyTorch 后端。</p></div></div><div class="guide-step"><span>03</span><div><strong>评估与推理</strong><p>加载检查点，在保留测试集上计算 BLEU，再进入推理页面翻译文本。</p></div></div><div class="shortcut-row"><span>搜索句对</span><kbd>Ctrl / ⌘ K</kbd></div><div class="shortcut-row"><span>执行翻译</span><kbd>Ctrl / ⌘ Enter</kbd></div><p class="dialog-note">静态预览中的训练曲线为明确标注的界面演示；真实指标仅来自后端训练与 SacreBLEU 评估。</p></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastIcon">✓</span><span id="toastMessage"></span></div>
+  <script src="app.js"></script>
+</body>
+</html>
